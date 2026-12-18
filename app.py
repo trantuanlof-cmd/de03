@@ -1,7 +1,7 @@
 import os
 import time
 import sqlite3
-from flask import Flask, render_template_string
+from flask import Flask, request, redirect, render_template_string
 
 try:
     import pymysql
@@ -82,7 +82,11 @@ HTML = """<!DOCTYPE html>
 <body style="font-family:Arial;margin:30px">
   <h1>Web CI/CD & Docker (de03)</h1>
   <p><b>Ho ten:</b> Tran Manh Tuan | <b>Lop:</b> D23_TH07 | <b>MSSV:</b> DH52302229</p>
-  <p><b>DB:</b> {{ engine }} | <b>Table:</b> user(id, name)</p>
+  <p><b>DB:</b> {{ engine }} | <b>Table:</b> user(id, name) | <b>Branch:</b> feature/add-users</p>
+  <form method="post" action="/add" style="margin-bottom:15px">
+    <input type="text" name="name" placeholder="Nhap ten user..." required>
+    <button type="submit">Them user</button>
+  </form>
   <table border="1" cellpadding="8" cellspacing="0">
     <tr><th>ID</th><th>Name</th></tr>
     {% for u in users %}
@@ -103,6 +107,22 @@ def index():
     cur.close()
     conn.close()
     return render_template_string(HTML, users=users, engine=engine.upper())
+
+@app.route("/add", methods=["POST"])
+def add_user():
+    ensure_db()
+    name = request.form.get("name", "").strip()
+    if name:
+        conn, engine = get_conn()
+        cur = conn.cursor()
+        if engine == "mysql":
+            cur.execute("INSERT INTO `user` (name) VALUES (%s)", (name,))
+        else:
+            cur.execute("INSERT INTO user (name) VALUES (?)", (name,))
+            conn.commit()
+        cur.close()
+        conn.close()
+    return redirect("/")
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")))

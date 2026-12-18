@@ -81,7 +81,7 @@ HTML = """<!DOCTYPE html>
 <head><meta charset="UTF-8"><title>de03 - DH52302229</title></head>
 <body style="font-family:Arial;margin:30px">
   <h1>Web CI/CD & Docker (de03)</h1>
-  <p><b>Ho ten:</b> Tran Manh Tuan | <b>Lop:</b> D23_TH07 | <b>MSSV:</b> DH52302229</p>
+  <p><b>Ho ten ca2:</b> Tran Manh Tuan | <b>Lop:</b> D23_TH07 | <b>MSSV:</b> DH52302229</p>
   <p><b>DB:</b> {{ engine }} | <b>Table:</b> user(id, name) | <b>Branch:</b> feature/add-users</p>
   <form method="post" action="/add" style="margin-bottom:15px">
     <input type="text" name="name" placeholder="Nhap ten user..." required>
